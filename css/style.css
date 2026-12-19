@@ -96,9 +96,13 @@ img{display:block;max-width:100%}
    ========================================================= */
 .hero{position:relative;min-height:100vh;padding:51px 38px 32px;display:grid;grid-template-columns:.78fr 1fr;align-items:center;gap:16px;background-color:#f1f6fd;background-image:radial-gradient(720px 420px at 45% 35%,rgba(255,255,255,.7),transparent 70%),linear-gradient(rgba(37,99,235,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.15) 1px,transparent 1px);background-size:auto,38px 38px,38px 38px}
 .avail{display:inline-flex;align-items:center;gap:9.6px;height:32px;padding:0 14px;border:1px solid var(--line);border-radius:799px;background:#f9fafb;font-size:14px;font-weight:500}
-.avail i{width:8.8px;height:8.8px;border-radius:50%;background:var(--blue)}
+.avail i{position:relative;width:8.8px;height:8.8px;border-radius:50%;background:#16a34a}
+.avail i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#16a34a;animation:ping 2s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
 .hero h1{font-size:clamp(37px,4.7vw,70px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:21px 0 6.4px}
-.degree{font-size:clamp(16px,1.7vw,26px);color:var(--gray);font-weight:500;letter-spacing:-.01em}
+.degree{font-size:clamp(16px,1.55vw,23px);color:var(--gray);font-weight:500;letter-spacing:-.01em;line-height:1.4}
+.degree b{color:var(--blue);font-weight:600}
+.degree .dot{margin:0 10px;color:#c3c8cf}
 .tagline{font-size:clamp(14px,1.28vw,19px);color:#374151;max-width:800px;margin:29px 0 35px;line-height:1.55}
 .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .sep{width:1px;height:37px;background:var(--line)}
@@ -106,6 +110,11 @@ img{display:block;max-width:100%}
 .ibtn .ic{width:15px;height:15px}
 .ibtn:hover{color:var(--blue);border-color:#bcd3f2}
 .icons{display:flex;gap:9.6px}
+.hero-hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px;margin-top:38px;border-top:1px solid #d9e2ee;padding-top:20px}
+.hero-hl div{padding:0 18px;border-left:1px solid #d9e2ee}
+.hero-hl div:first-child{padding-left:0;border-left:0}
+.hero-hl b{display:block;font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.hero-hl span{display:block;margin-top:3px;font-size:13px;color:var(--gray);line-height:1.4}
 
 /* Badge / ID card */
 .badge-stage{position:relative;height:608px;touch-action:none}
@@ -367,6 +376,7 @@ footer{background:#f5f5f6;border-top:1px solid var(--line);padding:51px 38px}
   .logo{font-size:14px}
 }
 @media (max-width:420px){
+  .hero-hl{grid-template-columns:1fr;gap:12px}.hero-hl div{padding:0;border-left:0}
   .logo span:last-child{display:none}
   .avail{height:auto;padding:8px 14px;font-size:15px}
   .info>div:nth-child(2){flex:1;min-width:0}

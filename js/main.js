@@ -29,6 +29,7 @@ const ICONS = {
   globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
   instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
   linkedin:'<path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.32-1.96 2.7V21h-4z"/>',
+  github:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
   ok:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" ${P}>${ICONS[n] || ""}</svg>`;
@@ -37,16 +38,19 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">"
 /* ---------- isi data profil ---------- */
 $$("[data-p]").forEach(el => el.textContent = PROFILE[el.dataset.p]);
 if (PROFILE.photo) $("#photo").firstElementChild.outerHTML = `<img src="${PROFILE.photo}" alt="${esc(PROFILE.name)}">`;
-$("#cvBtn").href = PROFILE.cv; $("#igBtn").href = PROFILE.instagram; $("#inBtn").href = PROFILE.linkedin;
+[["#cvBtn", PROFILE.cv], ["#ghBtn", PROFILE.github], ["#igBtn", PROFILE.instagram], ["#inBtn", PROFILE.linkedin]].forEach(([sel, url]) => { if (url) $(sel).href = url; else $(sel).remove(); });
 $("#mailBtn").href = "mailto:" + PROFILE.email;
 document.title = PROFILE.name + " — Portfolio";
 $("#year").textContent = new Date().getFullYear();
+
+/* ---------- sorotan di hero ---------- */
+$("#heroHl").innerHTML = (PROFILE.highlights || []).map(([t, l]) => `<div><b>${esc(t)}</b><span>${esc(l)}</span></div>`).join("");
 
 /* ---------- about ---------- */
 $("#aboutText").innerHTML = ABOUT.paragraphs.map(p => `<p>${esc(p)}</p>`).join("");
 $("#checks").innerHTML = ABOUT.focus.map(f => `<span class="check">${ic("check")}${esc(f)}</span>`).join("");
 $("#stats").innerHTML = ABOUT.stats.map(([n, l]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
-$("#disc").textContent = SKILLS.length + " Disciplines";
+$("#disc").textContent = SKILLS.length + " Areas";
 $("#groups").innerHTML = SKILLS.map(g => `<div class="group"><h4>${ic(g.icon)}${esc(g.title)}</h4><div class="tags">${
   g.items.map(([n, a, c]) => `<span class="tag"><i style="background:${c}22;color:${c}">${a}</i>${esc(n)}</span>`).join("")}</div></div>`).join("");
 
@@ -59,7 +63,7 @@ $("#edu").innerHTML = `
     <div class="period-pill">${esc(E.period)}</div>
   </div>
   <div class="edu-hl">${ic("cap")}<div>${E.highlight}</div></div>
-  <div class="thesis"><small>Undergraduate Thesis Title</small><p>${esc(E.thesis)}</p></div>
+  ${E.thesis ? `<div class="thesis"><small>${esc(E.thesisLabel || "Undergraduate Thesis")}</small><p>${esc(E.thesis)}</p></div>` : ""}
   <div class="edu-foot"><span>${ic("folder")}${esc(E.note)}</span>
     <button class="btn btn-blue" id="docsBtn">Academic Documents ${ic("down")}</button></div>`;
 $("#docsBtn").onclick = () => openModal(`
@@ -146,13 +150,13 @@ function toast(msg) {
 $("#copyBtn").onclick = async () => {
   try { await navigator.clipboard.writeText(PROFILE.email); }
   catch (e) { const a = document.createElement("textarea"); a.value = PROFILE.email; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
-  toast("Operation Successful — email copied");
+  toast("Email copied");
 };
 $("#waForm").onsubmit = e => {
   e.preventDefault();
   const text = `Hello, I'm ${$("#fName").value}.\n\n*${$("#fSub").value}*\n${$("#fMsg").value}`;
   window.open(`https://wa.me/${PROFILE.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
-  toast("Operation Successful — opening WhatsApp");
+  toast("Opening WhatsApp…");
 };
 
 /* ---------- bahasa ---------- */
