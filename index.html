@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Isna Inun Wulan Sari — Portfolio</title>
-<meta name="description" content="Isna Inun Wulan Sari — Web Developer portfolio.">
+<meta name="description" content="Isna Inun Wulan Sari, web and mobile developer and Information Technology Education student at Universitas Lampung. Projects, experience, and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
     <div class="splash-pill"><b id="hiWord">HELLO</b><i></i><span id="hiCountry">INDONESIA</span></div>
     <h1 data-p="name"></h1>
     <p data-p="role"></p>
-    <button class="btn btn-blue" id="enterBtn"><span data-i18n="enter">Enter Portfolio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button class="btn btn-blue" id="enterBtn"><span data-i18n="enter">View Portfolio</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
 </div>
 
@@ -33,8 +33,8 @@
       <a href="#education" data-i18n="n_edu">Education</a>
       <a href="#experience" data-i18n="n_exp">Experience</a>
       <a href="#organizations" data-i18n="n_org">Organizations</a>
-      <a href="#portfolio" data-i18n="n_port">Portfolio</a>
-      <a href="#achievements" data-i18n="n_cred">Credentials</a>
+      <a href="#portfolio" data-i18n="n_port">Projects</a>
+      <a href="#achievements" data-i18n="n_cred">Certificates</a>
     </nav>
     <div class="nav-right">
       <span class="clock"><i></i><span id="clock"></span></span>
@@ -59,8 +59,8 @@
       <div class="clip"></div>
       <div class="card-id">
         <div class="slot"></div>
-        <div class="photo" id="photo"><img src="isna%20photo.png" alt="Isna Inun Wulan Sari" draggable="false">
-          <span class="drag-chip"><svg class="hand" viewBox="0 0 24 24"><g fill="currentColor"><rect x="8" y="1.5" width="3.6" height="12" rx="1.8"/><rect x="8" y="9.5" width="12.5" height="11.5" rx="3.5"/><rect x="2" y="15.4" width="10" height="3.4" rx="1.7" transform="rotate(42 7 17.1)"/></g><path d="M12.6 11.5v4M15.3 11.5v4M18 11.5v4" stroke="#000" stroke-opacity=".3" stroke-width="1.1" stroke-linecap="round"/></svg> <span data-i18n="drag">Drag Strap &amp; Badge</span></span>
+        <div class="photo" id="photo"><img src="img/isna-photo.png" alt="Isna Inun Wulan Sari" draggable="false">
+          <span class="drag-chip"><svg class="hand" viewBox="0 0 24 24"><g fill="currentColor"><rect x="8" y="1.5" width="3.6" height="12" rx="1.8"/><rect x="8" y="9.5" width="12.5" height="11.5" rx="3.5"/><rect x="2" y="15.4" width="10" height="3.4" rx="1.7" transform="rotate(42 7 17.1)"/></g><path d="M12.6 11.5v4M15.3 11.5v4M18 11.5v4" stroke="#000" stroke-opacity=".3" stroke-width="1.1" stroke-linecap="round"/></svg> <span data-i18n="drag">Drag the Badge</span></span>
         </div>
         <div class="id-foot">
           <div><b data-p="name"></b><div class="uni"><span data-p="university"></span> • <span data-p="honors"></span></div></div>
@@ -71,20 +71,22 @@
   </div>
 
   <div class="hero-text reveal">
-    <div class="avail"><i></i><span data-i18n="avail">Available for Freelance &amp; Full-Time Roles</span></div>
+    <div class="avail"><i></i><span data-i18n="avail">Open to Internships &amp; Entry-Level Roles</span></div>
     <h1 data-p="name"></h1>
-    <div class="degree" data-p="degree"></div>
-    <p class="tagline" data-p="tagline"></p>
+    <div class="degree"><b data-p="role"></b><span class="dot">·</span><span data-p="degree"></span></div>
+    <p class="tagline" data-p="tagline" data-i18n="tagline"></p>
     <div class="hero-actions">
       <a href="#contact" class="btn btn-blue"><span data-i18n="touch">Get in Touch</span><span data-ic="chev"></span></a>
       <a class="btn btn-light" id="cvBtn" download data-i18n="cv">Download CV (PDF)</a>
       <span class="sep"></span>
       <div class="icons">
+        <a class="ibtn" id="ghBtn" target="_blank" rel="noopener" aria-label="GitHub" data-ic="github"></a>
         <a class="ibtn" id="igBtn" target="_blank" rel="noopener" aria-label="Instagram" data-ic="instagram"></a>
         <a class="ibtn" id="inBtn" target="_blank" rel="noopener" aria-label="LinkedIn" data-ic="linkedin"></a>
         <a class="ibtn" id="mailBtn" aria-label="Email" data-ic="mail"></a>
       </div>
     </div>
+    <div class="hero-hl" id="heroHl"></div>
   </div>
 </section>
 
@@ -92,7 +94,7 @@
 <section class="sec sec-dark" id="about">
   <div class="w-xl">
     <div class="sec-head reveal">
-      <div class="eyebrow" data-i18n="e_about">Professional Profile</div>
+      <div class="eyebrow" data-i18n="e_about">About Me</div>
       <h2 data-p="role"></h2>
     </div>
     <div class="about-grid">
@@ -103,7 +105,7 @@
       </div>
       <div class="dcard reveal">
         <div class="stack-head">
-          <h3><span data-ic="laptop"></span><span data-i18n="stack">Tech Stack &amp; Tools</span></h3>
+          <h3><span data-ic="laptop"></span><span data-i18n="stack">Skills &amp; Tools</span></h3>
           <span class="count" id="disc"></span>
         </div>
         <div class="groups" id="groups"></div>
@@ -116,8 +118,8 @@
 <section class="sec sec-light" id="education">
   <div class="w-md">
     <div class="sec-head reveal">
-      <div class="eyebrow" data-i18n="e_edu">Academic Record</div>
-      <h2 data-i18n="h_edu">Education &amp; Academic Background</h2>
+      <div class="eyebrow" data-i18n="e_edu">Education</div>
+      <h2 data-i18n="h_edu">Academic Background</h2>
     </div>
     <div class="edu reveal" id="edu"></div>
   </div>
@@ -127,8 +129,8 @@
 <section class="sec sec-dark" id="experience">
   <div class="w-tl">
     <div class="sec-head reveal">
-      <div class="eyebrow" data-i18n="e_exp">Work Experience</div>
-      <h2 data-i18n="h_exp">Professional Experience</h2>
+      <div class="eyebrow" data-i18n="e_exp">Experience</div>
+      <h2 data-i18n="h_exp">Work &amp; Business Experience</h2>
     </div>
     <div class="timeline" id="expList"></div>
   </div>
@@ -138,8 +140,8 @@
 <section class="sec sec-white" id="organizations">
   <div class="w-tl">
     <div class="sec-head reveal">
-      <div class="eyebrow" data-i18n="e_org">Organizational Experience</div>
-      <h2 data-i18n="h_org">Leadership &amp; Organizational Experience</h2>
+      <div class="eyebrow" data-i18n="e_org">Organizations</div>
+      <h2 data-i18n="h_org">Organizational Experience</h2>
     </div>
     <div class="timeline tl-light" id="orgList"></div>
   </div>
@@ -148,8 +150,8 @@
 <!-- ================= PORTFOLIO ================= -->
 <section class="sec sec-dark" id="portfolio">
   <div class="sec-head reveal">
-    <div class="eyebrow" data-i18n="e_port">Selected Projects</div>
-    <h2 data-i18n="h_port">Web Development &amp; UI Projects</h2>
+    <div class="eyebrow" data-i18n="e_port">Projects</div>
+    <h2 data-i18n="h_port">Things I’ve Built</h2>
   </div>
   <div class="tabs reveal" id="workTabs"></div>
   <div class="gallery reveal" id="gallery"></div>
@@ -159,8 +161,8 @@
 <section class="sec sec-light" id="achievements">
   <div class="w-md">
     <div class="sec-head reveal">
-      <div class="eyebrow" data-i18n="e_cred">Honors &amp; Credentials</div>
-      <h2 data-i18n="h_cred">Awards, Certifications &amp; Professional Recognition</h2>
+      <div class="eyebrow" data-i18n="e_cred">Credentials</div>
+      <h2 data-i18n="h_cred">Certifications, Competitions &amp; Trainings</h2>
     </div>
     <div class="tabs reveal" id="credTabs"></div>
     <div class="cred-box reveal" id="credBox"></div>
@@ -171,16 +173,16 @@
 <section class="sec sec-dark" id="contact">
   <div class="w-lg">
     <div class="sec-head reveal">
-      <div class="eyebrow" data-i18n="e_contact">Get in Touch</div>
-      <h2 data-i18n="h_contact">Let’s Connect &amp; Collaborate</h2>
+      <div class="eyebrow" data-i18n="e_contact">Contact</div>
+      <h2 data-i18n="h_contact">Let’s Talk</h2>
     </div>
     <div class="contact-grid">
       <div class="dcard reveal">
         <h3 data-i18n="c_details">Contact Details</h3>
-        <p class="contact-intro" data-i18n="c_intro">Have a website project, web app idea, or job opportunity? Feel free to get in touch.</p>
+        <p class="contact-intro" data-i18n="c_intro">For internship, job, or project inquiries, send me an email or a WhatsApp message.</p>
         <div class="info">
           <div class="ico" data-ic="mail"></div>
-          <div><small data-i18n="c_email">Email Address</small><b data-p="email"></b></div>
+          <div><small data-i18n="c_email">Email</small><b data-p="email"></b></div>
           <button class="copy" id="copyBtn">Copy</button>
         </div>
         <div class="info">
@@ -190,12 +192,12 @@
         <div class="priority" data-p="priority"></div>
       </div>
       <form class="dcard reveal" id="waForm">
-        <h3 data-i18n="c_send">Send a Direct Message</h3>
+        <h3 data-i18n="c_send">Send a Message</h3>
         <div class="form-row">
-          <div class="field"><label for="fName" data-i18n="f_name">Your Name</label><input id="fName" required placeholder="e.g. John Doe"></div>
-          <div class="field"><label for="fSub" data-i18n="f_sub">Subject</label><input id="fSub" required placeholder="Website Project Inquiry"></div>
+          <div class="field"><label for="fName" data-i18n="f_name">Name</label><input id="fName" required placeholder="Your name"></div>
+          <div class="field"><label for="fSub" data-i18n="f_sub">Subject</label><input id="fSub" required placeholder="Internship opportunity"></div>
         </div>
-        <div class="field"><label for="fMsg" data-i18n="f_msg">Message</label><textarea id="fMsg" required placeholder="Write project details or collaboration notes..."></textarea></div>
+        <div class="field"><label for="fMsg" data-i18n="f_msg">Message</label><textarea id="fMsg" required placeholder="Write your message here"></textarea></div>
         <button class="btn btn-blue send" type="submit"><span data-i18n="f_btn">Send via WhatsApp</span><span data-ic="send"></span></button>
       </form>
     </div>
@@ -213,7 +215,7 @@
     <nav class="foot-links">
       <a href="#about" data-i18n="n_about">About</a><a href="#education" data-i18n="n_edu">Education</a>
       <a href="#experience" data-i18n="n_exp">Experience</a><a href="#organizations" data-i18n="n_org">Organizations</a>
-      <a href="#portfolio" data-i18n="n_port">Portfolio</a><a href="#contact" data-i18n="n_contact">Contact</a>
+      <a href="#portfolio" data-i18n="n_port">Projects</a><a href="#contact" data-i18n="n_contact">Contact</a>
     </nav>
   </div>
 </footer>

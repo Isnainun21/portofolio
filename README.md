@@ -15,10 +15,20 @@ portfolio/
 └── img/            → taruh foto, logo, dan screenshot proyek di sini
 ```
 
+## Data yang masih perlu dilengkapi
+
+Semua teks dalam `[KURUNG SIKU]` di `js/data.js` adalah data yang belum ada (tahun, IPK, organisasi, proyek, sertifikat). Selain itu:
+
+- File CV: `CV-Isna-Inun-Wulan-Sari.pdf` di folder utama
+- Link LinkedIn (`PROFILE.linkedin`)
+- Logo Unila & logo organisasi (`img/`)
+- Screenshot proyek (`WORKS`)
+- Link dokumen & sertifikat yang masih `"#"`
+
 ## Cara edit
 
 1. **Isi konten** → buka `js/data.js`, ganti teks di dalam tanda kutip.
-2. **Foto profil** → simpan `img/foto.png` (PNG tanpa background paling bagus), lalu isi `photo: "img/foto.png"`.
+2. **Foto profil** → sudah terpasang di `img/isna-photo.png`. Mau ganti? Timpa file itu dengan foto baru (nama sama).
 3. **Screenshot proyek** → simpan di `img/`, lalu isi `image` dan `link` (demo / GitHub) di `WORKS`.
 4. **Warna** → ubah variabel di bagian `:root` paling atas `css/style.css` (`--blue` = warna utama).
 5. **Nomor WhatsApp** → `whatsapp` di `PROFILE`, format `62812xxxx` (tanpa `+`, tanpa `0`).
